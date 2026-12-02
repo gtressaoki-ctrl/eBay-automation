@@ -3,6 +3,9 @@ name: List owned item
 # Lists a used item the seller owns (state/owned_items/<name>.json + photos)
 # on ebay.com. Runs when a spec lands on main, or manually with its path.
 on:
+  # Daily retry while the draft waits for selling-limit room; a no-op once live.
+  schedule:
+    - cron: "23 1 * * *"
   push:
     branches: [main]
     paths: [state/owned_items/*.json]
