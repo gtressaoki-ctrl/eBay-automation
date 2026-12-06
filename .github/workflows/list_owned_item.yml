@@ -3,9 +3,10 @@ name: List owned item
 # Lists a used item the seller owns (state/owned_items/<name>.json + photos)
 # on ebay.com. Runs when a spec lands on main, or manually with its path.
 on:
-  # Daily retry while the draft waits for selling-limit room; a no-op once live.
+  # Retries the listing while it waits for selling-limit room, and checks
+  # for a sale (owned items are shipped by hand, so a sale opens an issue).
   schedule:
-    - cron: "23 1 * * *"
+    - cron: "23 */3 * * *"
   push:
     branches: [main]
     paths: [state/owned_items/*.json]
@@ -22,6 +23,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   list:
@@ -47,6 +49,8 @@ jobs:
           EXPORT_FULFILLMENT_POLICY_ID: ${{ vars.EXPORT_FULFILLMENT_POLICY_ID }}
           EXPORT_FULFILLMENT_POLICY_NAME: ${{ vars.EXPORT_FULFILLMENT_POLICY_NAME }}
           EXPORT_MARKETS: ${{ vars.EXPORT_MARKETS }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           SPEC: ${{ inputs.spec || 'state/owned_items/gopro_hero_session.json' }}
         run: python scripts/list_owned_item.py "$SPEC"
       - name: Commit updated state

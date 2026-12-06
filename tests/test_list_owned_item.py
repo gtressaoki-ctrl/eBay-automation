@@ -98,3 +98,24 @@ def test_upload_image_uses_the_media_api_host(monkeypatch):
         "https://apim.ebay.com/commerce/media/v1_beta/image/create_image_from_file",
         "https://apim.ebay.com/commerce/media/v1_beta/image/IMG1",
     ]
+
+
+def test_publishing_opens_an_issue(spec):
+    github = MagicMock()
+    mod.list_item(MagicMock(), _ebay(), spec, github)
+    assert "https://www.ebay.com/itm/123" in github.create_issue.call_args.kwargs["body"]
+
+
+def test_a_sale_of_an_owned_item_opens_one_issue(spec):
+    mod.list_item(MagicMock(), _ebay(), spec)
+    ebay = MagicMock()
+    ebay.get_orders.return_value = [
+        {"orderId": "O1", "lineItems": [{"sku": "OWN-CAM"}], "pricingSummary": {"total": {"value": "69.99", "currency": "USD"}}},
+        {"orderId": "O2", "lineItems": [{"sku": "JX-other"}]},
+    ]
+    github = MagicMock()
+    assert mod.notify_sales(ebay, github) == ["O1"]
+    assert "O1" in github.create_issue.call_args.kwargs["title"]
+    assert mod.notify_sales(ebay, github) == []
+    assert github.create_issue.call_count == 1
+    assert json.loads(mod.STATE_PATH.read_text())["OWN-CAM"]["status"] == "sold"
