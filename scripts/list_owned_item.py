@@ -25,6 +25,7 @@ from pathlib import Path
 from ebay_automation.config import load_config
 from ebay_automation.ebay_client import EbayApiError, EbayClient
 from ebay_automation.export_listing import policy_ids
+from ebay_automation.github_client import GithubClient
 
 STATE_PATH = Path(__file__).resolve().parent.parent / "state" / "owned_listings.json"
 
@@ -37,7 +38,7 @@ def _save(data: dict) -> None:
     STATE_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
-def list_item(config, ebay, spec_path: Path) -> dict:
+def list_item(config, ebay, spec_path: Path, github=None) -> dict:
     spec = json.loads(spec_path.read_text())
     sku = spec["sku"]
     state = _load()
@@ -45,6 +46,7 @@ def list_item(config, ebay, spec_path: Path) -> dict:
     if entry.get("status") == "published":
         print(f"{sku} is already live: {entry.get('listing_url')}")
         return entry
+    was_published = False
 
     if not entry.get("image_urls"):
         photo_dir = spec_path.with_suffix("")
@@ -103,16 +105,59 @@ def list_item(config, ebay, spec_path: Path) -> dict:
             published_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         )
         print(f"{sku} is live: {entry['listing_url']}")
+        was_published = True
     state[sku] = entry
     _save(state)
+    if was_published and github is not None:
+        github.create_issue(
+            title=f"[出品] {spec['title'][:50]}",
+            body=f"{spec['title']} を ${spec['price']:.2f} で出品しました。\n\n{entry['listing_url']}",
+        )
     return entry
+
+
+def notify_sales(ebay, github) -> list[str]:
+    """Open an issue for each new order of an owned item: the seller ships these by hand."""
+    state = _load()
+    notified = []
+    for order in ebay.get_orders():
+        for li in order.get("lineItems", []):
+            entry = state.get(li.get("sku") or "")
+            if not entry or order["orderId"] in entry.get("orders", []):
+                continue
+            total = (order.get("pricingSummary") or {}).get("total") or {}
+            country = (
+                order.get("fulfillmentStartInstructions", [{}])[0]
+                .get("shippingStep", {}).get("shipTo", {}).get("contactAddress", {}).get("countryCode", "?")
+            )
+            if github is not None:
+                github.create_issue(
+                    title=f"[売れた・要発送] {entry['title'][:50]}（注文 {order['orderId']}）",
+                    body=(
+                        f"{entry['title']} が売れました。合計 {total.get('value', '?')} {total.get('currency', '')}、"
+                        f"発送先の国: {country}\n\n"
+                        "追跡番号付きで発送し、eBayアプリで追跡番号を入力してください。\n\n"
+                        f"https://www.ebay.com/sh/ord/details?orderid={order['orderId']}"
+                    ),
+                )
+            entry.setdefault("orders", []).append(order["orderId"])
+            entry["status"] = "sold"
+            notified.append(order["orderId"])
+    if notified:
+        _save(state)
+    return notified
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("spec", type=Path)
     args = parser.parse_args()
-    list_item(load_config(), EbayClient(load_config()), args.spec)
+    config = load_config()
+    ebay = EbayClient(config)
+    github = GithubClient(config) if config.github_token else None
+    if _load().get(json.loads(args.spec.read_text())["sku"], {}).get("status") != "sold":
+        list_item(config, ebay, args.spec, github)
+    notify_sales(ebay, github)
 
 
 if __name__ == "__main__":
