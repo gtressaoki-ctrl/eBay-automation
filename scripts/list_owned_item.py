@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -38,23 +39,9 @@ def _save(data: dict) -> None:
     STATE_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
-def list_item(config, ebay, spec_path: Path, github=None) -> dict:
-    spec = json.loads(spec_path.read_text())
-    sku = spec["sku"]
-    state = _load()
-    entry = state.get(sku, {})
-    if entry.get("status") == "published":
-        print(f"{sku} is already live: {entry.get('listing_url')}")
-        return entry
-    was_published = False
-
-    if not entry.get("image_urls"):
-        photo_dir = spec_path.with_suffix("")
-        entry["image_urls"] = [
-            ebay.upload_image((photo_dir / name).read_bytes(), name) for name in spec["photos"]
-        ]
+def _put_item(ebay, spec: dict, entry: dict) -> None:
     ebay.create_or_replace_inventory_item(
-        sku,
+        spec["sku"],
         {
             "availability": {"shipToLocationAvailability": {"quantity": 1}},
             "condition": spec["condition"],
@@ -67,6 +54,60 @@ def list_item(config, ebay, spec_path: Path, github=None) -> dict:
             },
         },
     )
+
+
+def _best_offer(spec: dict) -> dict:
+    terms = spec.get("best_offer")
+    if not terms:
+        return {}
+    return {
+        "bestOfferTerms": {
+            "bestOfferEnabled": True,
+            "autoAcceptPrice": {"value": f"{terms['auto_accept']:.2f}", "currency": "USD"},
+            "autoDeclinePrice": {"value": f"{terms['auto_decline']:.2f}", "currency": "USD"},
+        }
+    }
+
+
+# Fields eBay returns on getOffer that updateOffer does not take.
+_READ_ONLY = ("offerId", "listing", "status", "sku", "marketplaceId", "format")
+
+
+def _revise_offer(ebay, spec: dict, entry: dict) -> None:
+    """Bring the live offer's price, description and Best Offer terms in line with the spec."""
+    offer = {k: v for k, v in ebay.get_offer(entry["offer_id"]).items() if k not in _READ_ONLY}
+    offer["pricingSummary"] = {"price": {"value": f"{spec['price']:.2f}", "currency": "USD"}}
+    offer["listingDescription"] = spec["description_html"]
+    policies = {k: v for k, v in offer.get("listingPolicies", {}).items() if k != "bestOfferTerms"}
+    offer["listingPolicies"] = {**policies, **_best_offer(spec)}
+    ebay.update_offer(entry["offer_id"], offer)
+
+
+def list_item(config, ebay, spec_path: Path, github=None) -> dict:
+    spec = json.loads(spec_path.read_text())
+    sku = spec["sku"]
+    state = _load()
+    entry = state.get(sku, {})
+    spec_hash = hashlib.sha256(spec_path.read_bytes()).hexdigest()
+    if entry.get("status") == "published":
+        if entry.get("spec_hash") != spec_hash:
+            _put_item(ebay, spec, entry)
+            _revise_offer(ebay, spec, entry)
+            entry.update(title=spec["title"], price=spec["price"], spec_hash=spec_hash)
+            state[sku] = entry
+            _save(state)
+            print(f"{sku}: live listing revised to match the spec")
+        else:
+            print(f"{sku} is already live: {entry.get('listing_url')}")
+        return entry
+    was_published = False
+
+    if not entry.get("image_urls"):
+        photo_dir = spec_path.with_suffix("")
+        entry["image_urls"] = [
+            ebay.upload_image((photo_dir / name).read_bytes(), name) for name in spec["photos"]
+        ]
+    _put_item(ebay, spec, entry)
     if not entry.get("offer_id"):
         try:
             entry["offer_id"] = ebay.create_offer(
@@ -79,7 +120,7 @@ def list_item(config, ebay, spec_path: Path, github=None) -> dict:
                     "listingDescription": spec["description_html"],
                     "pricingSummary": {"price": {"value": f"{spec['price']:.2f}", "currency": "USD"}},
                     "merchantLocationKey": config.export_merchant_location_key,
-                    "listingPolicies": policy_ids(config, ebay),
+                    "listingPolicies": {**policy_ids(config, ebay), **_best_offer(spec)},
                 }
             )
         except EbayApiError as exc:
@@ -87,7 +128,7 @@ def list_item(config, ebay, spec_path: Path, github=None) -> dict:
             if not found:
                 raise
             entry["offer_id"] = found.group(1)
-    entry.update(title=spec["title"], price=spec["price"], currency="USD")
+    entry.update(title=spec["title"], price=spec["price"], currency="USD", spec_hash=spec_hash)
     try:
         listing_id = ebay.publish_offer(entry["offer_id"])
     except EbayApiError as exc:
