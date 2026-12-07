@@ -46,7 +46,7 @@
     "source_price_jpy": 4950,
     "source_url": "https://store.shopping.yahoo.co.jp/hmv/15226644.html",
     "source_name": "Nujabes ヌジャベス / Modal Soul (2枚組アナログレコード)  〔LP〕",
-    "expected_profit_jpy": 782,
+    "expected_profit_jpy": 1,
     "margin": 0.07,
     "size": "small",
     "created_at": "2026-10-10T13:27:42+00:00",
@@ -59,10 +59,10 @@
     "published_at": "2026-10-10T13:30:02+00:00",
     "checked_at": "2026-12-07T03:47:34+00:00",
     "paused_reason": "",
-    "price": 76.63,
+    "price": 134.14,
     "currency": "USD",
     "competitor_price": 79.0,
-    "repriced_at": "2026-10-13T12:42:34+00:00",
+    "repriced_at": "2026-12-07T20:45:48+00:00",
     "seo_version": 3,
     "title_changed_at": "2026-10-18T12:45:33+00:00"
   },
@@ -664,7 +664,7 @@
     "title_changed_at": "2026-10-26T10:52:38+00:00",
     "ebay_offer_id": "326575115011",
     "issue_number": 96,
-    "issue_title": "[輸出・枠待ち] Nujabes Modal Soul (Record, 2024) New Free Shipping from Jap (JXGB-4997184188296)"
+    "issue_title": "[輸出・承認待ち] Nujabes Modal Soul (Record, 2024) New Free Shipping from Jap (JXGB-4997184188296)"
   },
   "JXAU-4997184188296": {
     "sku": "JXAU-4997184188296",
@@ -691,7 +691,7 @@
     "title_changed_at": "2026-10-26T10:52:42+00:00",
     "ebay_offer_id": "326575152011",
     "issue_number": 97,
-    "issue_title": "[輸出・枠待ち] Nujabes Modal Soul (Record, 2024) New Free Shipping from Jap (JXAU-4997184188296)"
+    "issue_title": "[輸出・承認待ち] Nujabes Modal Soul (Record, 2024) New Free Shipping from Jap (JXAU-4997184188296)"
   },
   "JXGB-4547366588132": {
     "sku": "JXGB-4547366588132",
