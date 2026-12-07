@@ -119,3 +119,27 @@ def test_a_sale_of_an_owned_item_opens_one_issue(spec):
     assert mod.notify_sales(ebay, github) == []
     assert github.create_issue.call_count == 1
     assert json.loads(mod.STATE_PATH.read_text())["OWN-CAM"]["status"] == "sold"
+
+
+def test_a_changed_spec_revises_the_live_listing_once(spec):
+    mod.list_item(MagicMock(), _ebay(), spec)
+    data = json.loads(spec.read_text())
+    data.update(title="Cam v2", price=59.0, best_offer={"auto_accept": 55, "auto_decline": 45})
+    spec.write_text(json.dumps(data))
+    ebay = _ebay()
+    ebay.get_offer.return_value = {
+        "offerId": "off1", "sku": "OWN-CAM", "status": "PUBLISHED", "listing": {"listingId": "123"},
+        "marketplaceId": "EBAY_US", "format": "FIXED_PRICE", "availableQuantity": 1,
+        "listingPolicies": {"fulfillmentPolicyId": "f"},
+    }
+    mod.list_item(MagicMock(), ebay, spec)
+    assert ebay.create_or_replace_inventory_item.call_args[0][1]["product"]["title"] == "Cam v2"
+    offer = ebay.update_offer.call_args[0][1]
+    assert offer["pricingSummary"]["price"]["value"] == "59.00"
+    assert offer["listingPolicies"]["bestOfferTerms"]["autoAcceptPrice"]["value"] == "55.00"
+    assert offer["listingPolicies"]["fulfillmentPolicyId"] == "f"
+    assert "offerId" not in offer and "listing" not in offer
+    ebay.publish_offer.assert_not_called()
+    ebay = _ebay()
+    mod.list_item(MagicMock(), ebay, spec)
+    ebay.update_offer.assert_not_called()
