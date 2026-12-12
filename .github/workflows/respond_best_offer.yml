@@ -1,0 +1,36 @@
+name: Respond to best offer
+
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: "eBay item ID"
+        required: true
+      min_price:
+        description: "Accept active offers at or above this USD amount"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  respond:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Accept offers
+        env:
+          PYTHONPATH: src
+          EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+          EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+          EBAY_DEV_ID: ${{ secrets.EBAY_DEV_ID }}
+          EBAY_REFRESH_TOKEN: ${{ secrets.EBAY_REFRESH_TOKEN }}
+          EBAY_MARKETPLACE_ID: ${{ vars.EBAY_MARKETPLACE_ID }}
+          EBAY_ENV: ${{ vars.EBAY_ENV }}
+          ITEM_ID: ${{ inputs.item_id }}
+          MIN_PRICE: ${{ inputs.min_price }}
+        run: python scripts/respond_best_offer.py "$ITEM_ID" --min-price "$MIN_PRICE"
