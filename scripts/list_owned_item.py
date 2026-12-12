@@ -161,9 +161,12 @@ def notify_sales(ebay, github) -> list[str]:
     """Open an issue for each new order of an owned item: the seller ships these by hand."""
     state = _load()
     notified = []
-    for order in ebay.get_orders():
+    by_listing = {e.get("listing_id"): e for e in state.values() if e.get("listing_id")}
+    orders = ebay.get_orders(limit=200)
+    print(f"Open orders: {[(o['orderId'], [li.get('sku') or li.get('legacyItemId') for li in o.get('lineItems', [])]) for o in orders]}")
+    for order in orders:
         for li in order.get("lineItems", []):
-            entry = state.get(li.get("sku") or "")
+            entry = state.get(li.get("sku") or "") or by_listing.get(li.get("legacyItemId"))
             if not entry or order["orderId"] in entry.get("orders", []):
                 continue
             total = (order.get("pricingSummary") or {}).get("total") or {}

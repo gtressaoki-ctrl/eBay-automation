@@ -143,3 +143,10 @@ def test_a_changed_spec_revises_the_live_listing_once(spec):
     ebay = _ebay()
     mod.list_item(MagicMock(), ebay, spec)
     ebay.update_offer.assert_not_called()
+
+
+def test_a_sale_is_found_by_listing_id_when_the_order_has_no_sku(spec):
+    mod.list_item(MagicMock(), _ebay(), spec)
+    ebay = MagicMock()
+    ebay.get_orders.return_value = [{"orderId": "O9", "lineItems": [{"legacyItemId": "123"}]}]
+    assert mod.notify_sales(ebay, MagicMock()) == ["O9"]
