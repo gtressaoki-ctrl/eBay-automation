@@ -1,0 +1,41 @@
+name: Mark order shipped
+
+on:
+  workflow_dispatch:
+    inputs:
+      order_id:
+        description: "eBay order ID"
+        required: true
+      tracking:
+        description: "Tracking number"
+        required: true
+      carrier:
+        description: "eBay carrier code"
+        required: true
+        default: "JapanPost"
+
+permissions:
+  contents: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Add tracking
+        env:
+          PYTHONPATH: src
+          EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+          EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+          EBAY_DEV_ID: ${{ secrets.EBAY_DEV_ID }}
+          EBAY_REFRESH_TOKEN: ${{ secrets.EBAY_REFRESH_TOKEN }}
+          EBAY_MARKETPLACE_ID: ${{ vars.EBAY_MARKETPLACE_ID }}
+          EBAY_ENV: ${{ vars.EBAY_ENV }}
+          ORDER_ID: ${{ inputs.order_id }}
+          TRACKING: ${{ inputs.tracking }}
+          CARRIER: ${{ inputs.carrier }}
+        run: python scripts/mark_shipped.py "$ORDER_ID" "$TRACKING" --carrier "$CARRIER"
