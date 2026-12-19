@@ -637,7 +637,7 @@
     "title_changed_at": "2026-10-25T12:42:38+00:00",
     "ebay_offer_id": "325703694011",
     "issue_number": 94,
-    "issue_title": "[輸出・承認待ち] Makita AS001GZ 40V Cordless Brushless Air Gun New Free Shipp (JXAU-0088381755382)"
+    "issue_title": "[輸出・枠待ち] Makita AS001GZ 40V Cordless Brushless Air Gun New Free Shipp (JXAU-0088381755382)"
   },
   "JXGB-4997184188296": {
     "sku": "JXGB-4997184188296",
@@ -812,7 +812,7 @@
     "title_changed_at": "2026-11-06T15:09:55+00:00",
     "ebay_offer_id": "345999607011",
     "issue_number": 107,
-    "issue_title": "[輸出・承認待ち] Korg Wavedrum Global Edition Dynamic Percussion Synthesizer  (JXAU-4959112104143)"
+    "issue_title": "[輸出・枠待ち] Korg Wavedrum Global Edition Dynamic Percussion Synthesizer  (JXAU-4959112104143)"
   },
   "JX-4959112104143": {
     "sku": "JX-4959112104143",
@@ -997,15 +997,15 @@
     "title": "Anri Timely!! (Record, 2023) New Free Shipping from Japan Genuine Tracked",
     "status": "published",
     "category_id": "176985",
-    "price": 78.24,
+    "price": 77.66,
     "currency": "AUD",
-    "competitor_price": 78.61,
+    "competitor_price": 75.57,
     "price_basis": "www.ebay.com.au の日本発送最安",
     "units_per_month": 19.17,
     "source_price_jpy": 3806,
     "source_url": "https://store.shopping.yahoo.co.jp/starclub/fljf-9535.html",
     "source_name": "杏里 / Timely!!（完全生産限定盤） [レコード 12inch]",
-    "expected_profit_jpy": 51,
+    "expected_profit_jpy": 1,
     "margin": 0.095,
     "size": "small",
     "created_at": "2026-11-15T14:52:37+00:00",
@@ -1020,7 +1020,7 @@
     "ebay_listing_id": "860237479900",
     "listing_url": "https://www.ebay.com.au/itm/860237479900",
     "published_at": "2026-12-16T17:55:48+00:00",
-    "repriced_at": "2026-12-16T17:57:07+00:00",
+    "repriced_at": "2026-12-19T13:11:38+00:00",
     "checked_at": "2026-12-19T12:45:15+00:00",
     "paused_reason": ""
   },
@@ -1676,6 +1676,7 @@
     "catalog_title": "Seiko Automatic Wall Clock 96mm - Multicolor (RE601B)",
     "title_changed_at": "2026-12-18T14:02:04+00:00",
     "ebay_offer_id": "421938330011",
-    "issue_number": 151
+    "issue_number": 151,
+    "issue_title": "[輸出・枠待ち] Seiko Automatic Wall Clock 96mm - Multicolor (RE601B) Brown  (JXAU-4517228040061)"
   }
 }
