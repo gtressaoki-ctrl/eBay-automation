@@ -218,15 +218,15 @@
     "title": "HP 729 (F9J81A) Printhead Replacement Kit Multicolor New Free Shipping Genuine",
     "status": "published",
     "category_id": "51328",
-    "price": 593.69,
+    "price": 592.5,
     "currency": "AUD",
-    "competitor_price": 610.63,
+    "competitor_price": 610.82,
     "price_basis": "www.ebay.com.au の日本発送最安",
     "units_per_month": 0.95,
     "source_price_jpy": 47720,
     "source_url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/ej82979/",
     "source_name": "HP（ヒューレット・パッカード） 純正プリントヘッド HP729 F9J81A 1個",
-    "expected_profit_jpy": 1,
+    "expected_profit_jpy": 14,
     "margin": 0.059,
     "size": "medium",
     "created_at": "2026-10-13T15:13:53+00:00",
@@ -240,7 +240,7 @@
     "published_at": "2026-11-06T14:58:25+00:00",
     "seo_version": 3,
     "title_changed_at": "2026-11-06T14:58:35+00:00",
-    "repriced_at": "2026-12-28T17:42:44+00:00",
+    "repriced_at": "2026-12-29T15:45:40+00:00",
     "checked_at": "2026-12-24T09:19:09+00:00",
     "paused_reason": "利益 ¥-4,031 が下限 ¥0 未満"
   },
@@ -1770,7 +1770,8 @@
     "catalog_title": "Metaphorical Music by Nujabes (Record, 2024)",
     "title_changed_at": "2026-12-28T17:56:05+00:00",
     "ebay_offer_id": "441819169011",
-    "issue_number": 154
+    "issue_number": 154,
+    "issue_title": "[輸出・枠待ち] Nujabes Metaphorical Music (Record, 2024) New Free Shipping  (JXGB-4997184188272)"
   },
   "JXAU-4997184188272": {
     "sku": "JXAU-4997184188272",
@@ -1796,7 +1797,8 @@
     "catalog_title": "Metaphorical Music by Nujabes (Record, 2024)",
     "title_changed_at": "2026-12-28T17:56:09+00:00",
     "ebay_offer_id": "441819255011",
-    "issue_number": 155
+    "issue_number": 155,
+    "issue_title": "[輸出・枠待ち] Nujabes Metaphorical Music (Record, 2024) New Free Shipping  (JXAU-4997184188272)"
   },
   "JX-4997184188272": {
     "sku": "JX-4997184188272",
@@ -1822,6 +1824,7 @@
     "catalog_title": "Metaphorical Music by Nujabes (Record, 2024)",
     "title_changed_at": "2026-12-28T17:56:15+00:00",
     "ebay_offer_id": "441819433011",
-    "issue_number": 156
+    "issue_number": 156,
+    "issue_title": "[輸出・枠待ち] Nujabes Metaphorical Music (Record, 2024) New Free Shipping  (JX-4997184188272)"
   }
 }
