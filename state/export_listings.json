@@ -46,7 +46,7 @@
     "source_price_jpy": 4950,
     "source_url": "https://store.shopping.yahoo.co.jp/hmv/15226644.html",
     "source_name": "Nujabes ヌジャベス / Modal Soul (2枚組アナログレコード)  〔LP〕",
-    "expected_profit_jpy": 2553,
+    "expected_profit_jpy": 2557,
     "margin": 0.07,
     "size": "small",
     "created_at": "2026-10-10T13:27:42+00:00",
@@ -57,7 +57,7 @@
     "ebay_listing_id": "860029711234",
     "listing_url": "https://www.ebay.com/itm/860029711234",
     "published_at": "2026-10-10T13:30:02+00:00",
-    "checked_at": "2026-12-31T09:50:08+00:00",
+    "checked_at": "2026-12-31T18:07:46+00:00",
     "paused_reason": "",
     "price": 92.15,
     "currency": "USD",
@@ -259,7 +259,7 @@
     "source_price_jpy": 3806,
     "source_url": "https://store.shopping.yahoo.co.jp/starclub/fljf-9535.html",
     "source_name": "杏里 / Timely!!（完全生産限定盤） [レコード 12inch]",
-    "expected_profit_jpy": 482,
+    "expected_profit_jpy": 490,
     "margin": 0.084,
     "size": "small",
     "created_at": "2026-10-14T13:02:46+00:00",
@@ -270,7 +270,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860044329036",
     "published_at": "2026-10-14T13:02:51+00:00",
     "issue_number": 74,
-    "checked_at": "2026-12-31T09:50:15+00:00",
+    "checked_at": "2026-12-31T18:07:57+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-27T14:29:31+00:00",
     "seo_version": 3,
@@ -289,9 +289,9 @@
     "price_basis": "www.ebay.co.uk の日本発送最安",
     "units_per_month": 2.35,
     "source_price_jpy": 4672,
-    "source_url": "https://store.shopping.yahoo.co.jp/radiowave/hm151a.html",
+    "source_url": "https://store.shopping.yahoo.co.jp/e-connection/hm151a.html",
     "source_name": "HM-151(HM151)  ICOM アイコム リモコンハンドマイク アマチュア無線",
-    "expected_profit_jpy": 802,
+    "expected_profit_jpy": 813,
     "margin": 0.09,
     "size": "medium",
     "created_at": "2026-10-15T12:51:17+00:00",
@@ -305,7 +305,7 @@
     "seo_version": 3,
     "title_changed_at": "2026-10-23T12:35:48+00:00",
     "repriced_at": "2026-12-17T14:17:01+00:00",
-    "checked_at": "2026-12-31T09:50:17+00:00",
+    "checked_at": "2026-12-31T18:07:59+00:00",
     "paused_reason": ""
   },
   "JXGB-4902370534337": {
@@ -323,7 +323,7 @@
     "source_price_jpy": 2750,
     "source_url": "https://store.shopping.yahoo.co.jp/llhat/4902370534337.html",
     "source_name": "【新品】amiibo リンク【ムジュラの仮面】(ゼルダの伝説シリーズ)【任天堂】",
-    "expected_profit_jpy": -12,
+    "expected_profit_jpy": -6,
     "margin": 0.079,
     "size": "small",
     "created_at": "2026-10-16T12:31:21+00:00",
@@ -334,8 +334,8 @@
     "listing_url": "https://www.ebay.co.uk/itm/860050797636",
     "published_at": "2026-10-16T12:31:26+00:00",
     "issue_number": 76,
-    "checked_at": "2026-12-31T09:50:17+00:00",
-    "paused_reason": "利益 ¥-12 が下限 ¥0 未満",
+    "checked_at": "2026-12-31T18:08:00+00:00",
+    "paused_reason": "利益 ¥-6 が下限 ¥0 未満",
     "repriced_at": "2026-12-26T14:07:49+00:00",
     "seo_version": 3,
     "title_changed_at": "2026-10-18T12:45:50+00:00"
@@ -366,7 +366,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860054178514",
     "published_at": "2026-10-17T11:44:29+00:00",
     "issue_number": 77,
-    "checked_at": "2026-12-31T09:50:19+00:00",
+    "checked_at": "2026-12-31T18:08:01+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-31T15:15:49+00:00",
     "seo_version": 3,
@@ -575,7 +575,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860121851244",
     "published_at": "2026-11-07T13:56:36+00:00",
     "repriced_at": "2026-11-20T16:05:32+00:00",
-    "checked_at": "2026-12-31T09:50:20+00:00",
+    "checked_at": "2026-12-31T18:08:03+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-4988031637449": {
@@ -609,7 +609,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860085696336",
     "published_at": "2026-10-26T14:11:23+00:00",
     "repriced_at": "2026-12-05T16:20:12+00:00",
-    "checked_at": "2026-12-31T09:50:22+00:00",
+    "checked_at": "2026-12-31T18:08:04+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-0088381755382": {
@@ -669,7 +669,7 @@
     "ebay_listing_id": "860264750639",
     "listing_url": "https://www.ebay.co.uk/itm/860264750639",
     "published_at": "2026-12-25T14:42:30+00:00",
-    "checked_at": "2026-12-31T09:50:23+00:00",
+    "checked_at": "2026-12-31T18:08:06+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-31T15:15:56+00:00"
   },
@@ -715,7 +715,7 @@
     "source_price_jpy": 3322,
     "source_url": "https://store.shopping.yahoo.co.jp/starclub/bvjl-90.html",
     "source_name": "山下達郎 / FOR YOU（完全生産限定盤／180g重量盤） [レコード 12inch]",
-    "expected_profit_jpy": 1350,
+    "expected_profit_jpy": 1358,
     "margin": 0.134,
     "size": "small",
     "created_at": "2026-10-29T14:24:07+00:00",
@@ -731,7 +731,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860100614859",
     "published_at": "2026-10-31T13:35:51+00:00",
     "repriced_at": "2026-12-16T17:56:56+00:00",
-    "checked_at": "2026-12-31T09:50:25+00:00",
+    "checked_at": "2026-12-31T18:08:08+00:00",
     "paused_reason": ""
   },
   "JXAU-4547366588132": {
@@ -749,7 +749,7 @@
     "source_price_jpy": 3322,
     "source_url": "https://store.shopping.yahoo.co.jp/starclub/bvjl-90.html",
     "source_name": "山下達郎 / FOR YOU（完全生産限定盤／180g重量盤） [レコード 12inch]",
-    "expected_profit_jpy": 783,
+    "expected_profit_jpy": 795,
     "margin": 0.073,
     "size": "small",
     "created_at": "2026-10-29T14:24:13+00:00",
@@ -764,7 +764,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860097964796",
     "published_at": "2026-10-30T14:04:03+00:00",
     "repriced_at": "2026-12-22T14:58:23+00:00",
-    "checked_at": "2026-12-31T09:50:26+00:00",
+    "checked_at": "2026-12-31T18:08:09+00:00",
     "paused_reason": ""
   },
   "JXAU-4904810910596": {
@@ -879,7 +879,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860146080426",
     "published_at": "2026-11-15T14:42:28+00:00",
     "repriced_at": "2026-12-12T23:03:53+00:00",
-    "checked_at": "2026-12-31T09:50:28+00:00",
+    "checked_at": "2026-12-31T18:08:10+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-4988031753781": {
@@ -913,7 +913,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860174161926",
     "published_at": "2026-11-24T18:50:50+00:00",
     "repriced_at": "2026-12-12T23:03:57+00:00",
-    "checked_at": "2026-12-31T09:50:29+00:00",
+    "checked_at": "2026-12-31T18:08:12+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JX-4988031753781": {
@@ -1143,7 +1143,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860209612665",
     "published_at": "2026-12-06T16:19:41+00:00",
     "repriced_at": "2026-12-31T15:18:06+00:00",
-    "checked_at": "2026-12-31T09:50:32+00:00",
+    "checked_at": "2026-12-31T18:08:16+00:00",
     "paused_reason": ""
   },
   "JXAU-4988031637432": {
@@ -1350,7 +1350,7 @@
     "source_price_jpy": 6600,
     "source_url": "https://store.shopping.yahoo.co.jp/hmv/15598506.html",
     "source_name": "高中正義 タカナカマサヨシ / All Of Me (再プレス / クリア・ライト・グリーン・ヴァイナル仕様 / 2枚組 / 180グラ",
-    "expected_profit_jpy": 1729,
+    "expected_profit_jpy": 1741,
     "margin": 0.505,
     "size": "small",
     "created_at": "2026-12-02T04:36:21+00:00",
@@ -1366,7 +1366,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860262253898",
     "published_at": "2026-12-24T14:47:56+00:00",
     "repriced_at": "2026-12-24T14:49:50+00:00",
-    "checked_at": "2026-12-31T09:50:34+00:00",
+    "checked_at": "2026-12-31T18:08:17+00:00",
     "paused_reason": ""
   },
   "JXAU-4988031753804": {
