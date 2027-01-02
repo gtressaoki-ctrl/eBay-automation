@@ -57,7 +57,7 @@
     "ebay_listing_id": "860029711234",
     "listing_url": "https://www.ebay.com/itm/860029711234",
     "published_at": "2026-10-10T13:30:02+00:00",
-    "checked_at": "2027-01-01T16:54:34+00:00",
+    "checked_at": "2027-01-02T00:07:25+00:00",
     "paused_reason": "",
     "price": 92.15,
     "currency": "USD",
@@ -270,7 +270,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860044329036",
     "published_at": "2026-10-14T13:02:51+00:00",
     "issue_number": 74,
-    "checked_at": "2027-01-01T16:54:41+00:00",
+    "checked_at": "2027-01-02T00:07:33+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-27T14:29:31+00:00",
     "seo_version": 3,
@@ -289,7 +289,7 @@
     "price_basis": "www.ebay.co.uk の日本発送最安",
     "units_per_month": 2.35,
     "source_price_jpy": 4672,
-    "source_url": "https://store.shopping.yahoo.co.jp/e-connection/hm151a.html",
+    "source_url": "https://store.shopping.yahoo.co.jp/radiowave/hm151a.html",
     "source_name": "HM-151(HM151)  ICOM アイコム リモコンハンドマイク アマチュア無線",
     "expected_profit_jpy": 813,
     "margin": 0.09,
@@ -305,7 +305,7 @@
     "seo_version": 3,
     "title_changed_at": "2026-10-23T12:35:48+00:00",
     "repriced_at": "2026-12-17T14:17:01+00:00",
-    "checked_at": "2027-01-01T16:54:42+00:00",
+    "checked_at": "2027-01-02T00:07:34+00:00",
     "paused_reason": ""
   },
   "JXGB-4902370534337": {
@@ -334,7 +334,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860050797636",
     "published_at": "2026-10-16T12:31:26+00:00",
     "issue_number": 76,
-    "checked_at": "2027-01-01T16:54:44+00:00",
+    "checked_at": "2027-01-02T00:07:35+00:00",
     "paused_reason": "利益 ¥-6 が下限 ¥0 未満",
     "repriced_at": "2026-12-26T14:07:49+00:00",
     "seo_version": 3,
@@ -366,7 +366,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860054178514",
     "published_at": "2026-10-17T11:44:29+00:00",
     "issue_number": 77,
-    "checked_at": "2027-01-01T16:54:45+00:00",
+    "checked_at": "2027-01-02T00:07:36+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-31T15:15:49+00:00",
     "seo_version": 3,
@@ -575,7 +575,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860121851244",
     "published_at": "2026-11-07T13:56:36+00:00",
     "repriced_at": "2026-11-20T16:05:32+00:00",
-    "checked_at": "2027-01-01T16:54:47+00:00",
+    "checked_at": "2027-01-02T00:07:38+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-4988031637449": {
@@ -609,7 +609,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860085696336",
     "published_at": "2026-10-26T14:11:23+00:00",
     "repriced_at": "2026-12-05T16:20:12+00:00",
-    "checked_at": "2027-01-01T16:54:48+00:00",
+    "checked_at": "2027-01-02T00:07:40+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-0088381755382": {
@@ -669,7 +669,7 @@
     "ebay_listing_id": "860264750639",
     "listing_url": "https://www.ebay.co.uk/itm/860264750639",
     "published_at": "2026-12-25T14:42:30+00:00",
-    "checked_at": "2027-01-01T16:54:50+00:00",
+    "checked_at": "2027-01-02T00:07:41+00:00",
     "paused_reason": "",
     "repriced_at": "2026-12-31T15:15:56+00:00"
   },
@@ -731,7 +731,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860100614859",
     "published_at": "2026-10-31T13:35:51+00:00",
     "repriced_at": "2027-01-01T15:47:58+00:00",
-    "checked_at": "2027-01-01T16:54:51+00:00",
+    "checked_at": "2027-01-02T00:07:42+00:00",
     "paused_reason": ""
   },
   "JXAU-4547366588132": {
@@ -764,7 +764,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860097964796",
     "published_at": "2026-10-30T14:04:03+00:00",
     "repriced_at": "2026-12-22T14:58:23+00:00",
-    "checked_at": "2027-01-01T16:54:53+00:00",
+    "checked_at": "2027-01-02T00:07:44+00:00",
     "paused_reason": ""
   },
   "JXAU-4904810910596": {
@@ -879,7 +879,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860146080426",
     "published_at": "2026-11-15T14:42:28+00:00",
     "repriced_at": "2026-12-12T23:03:53+00:00",
-    "checked_at": "2027-01-01T16:54:54+00:00",
+    "checked_at": "2027-01-02T00:07:45+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JXAU-4988031753781": {
@@ -913,7 +913,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860174161926",
     "published_at": "2026-11-24T18:50:50+00:00",
     "repriced_at": "2026-12-12T23:03:57+00:00",
-    "checked_at": "2027-01-01T16:54:56+00:00",
+    "checked_at": "2027-01-02T00:07:47+00:00",
     "paused_reason": "仕入れ先の在庫なし"
   },
   "JX-4988031753781": {
@@ -1028,7 +1028,7 @@
     "listing_url": "https://www.ebay.com.au/itm/860237479900",
     "published_at": "2026-12-16T17:55:48+00:00",
     "repriced_at": "2027-01-01T15:50:00+00:00",
-    "checked_at": "2027-01-01T16:54:57+00:00",
+    "checked_at": "2027-01-02T00:07:49+00:00",
     "paused_reason": ""
   },
   "JXAU-0840401700020": {
@@ -1143,7 +1143,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860209612665",
     "published_at": "2026-12-06T16:19:41+00:00",
     "repriced_at": "2026-12-31T15:18:06+00:00",
-    "checked_at": "2027-01-01T16:54:59+00:00",
+    "checked_at": "2027-01-02T00:07:50+00:00",
     "paused_reason": ""
   },
   "JXAU-4988031637432": {
@@ -1366,7 +1366,7 @@
     "listing_url": "https://www.ebay.co.uk/itm/860262253898",
     "published_at": "2026-12-24T14:47:56+00:00",
     "repriced_at": "2026-12-24T14:49:50+00:00",
-    "checked_at": "2027-01-01T16:55:00+00:00",
+    "checked_at": "2027-01-02T00:07:51+00:00",
     "paused_reason": ""
   },
   "JXAU-4988031753804": {
