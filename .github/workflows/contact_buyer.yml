@@ -1,0 +1,40 @@
+name: Message buyer
+
+on:
+  workflow_dispatch:
+    inputs:
+      order_id:
+        description: "eBay order ID"
+        required: true
+      subject:
+        description: "Subject"
+        required: true
+      body:
+        description: "Message body (use \\n for new lines)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Send message
+        env:
+          PYTHONPATH: src:scripts
+          EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+          EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+          EBAY_DEV_ID: ${{ secrets.EBAY_DEV_ID }}
+          EBAY_REFRESH_TOKEN: ${{ secrets.EBAY_REFRESH_TOKEN }}
+          EBAY_MARKETPLACE_ID: ${{ vars.EBAY_MARKETPLACE_ID }}
+          EBAY_ENV: ${{ vars.EBAY_ENV }}
+          ORDER_ID: ${{ inputs.order_id }}
+          SUBJECT: ${{ inputs.subject }}
+          BODY: ${{ inputs.body }}
+        run: python scripts/contact_buyer.py "$ORDER_ID" "$SUBJECT" "$BODY"
